@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Challenge 9.css">
+
+</head>
+
+<style>
+
+.side {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Use 1fr 1fr instead of auto auto: auto auto sizes columns to fit their content rather than splitting the row evenly—1fr 1fr (or minmax(0, 1fr) minmax(0, 1fr)) gives each side an equal half so neither pushes the other out of shape. */
+}
+
+@media (max-width: 768px) { /* Raise the max-width breakpoint: A typical phone/narrow screen breakpoint like 600px or 768px will catch 427px and trigger your single-column stack. */
+.side {
+     grid-template-columns: 1fr;
+}
+.side > div {
+    min-width: 0;
+}
+#map-frame {
+    height: 350px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.clubs-column {
+    order: 0;
+    align-items: stretch;
+}
+.club-box {
+    display: block;
+}
+.club-box img {
+    max-width: 80%;
+}
+
+
+header {
+    display: flex; flex-wrap: wrap;
+}
+.lang {
+    margin-left: auto;
+}
+
+header nav {
+    order: 3;
+}
+
+header h2 {
+    margin-right: auto; 
+}
+header h2, header h3 {
+    font-size: 1.1rem; color: red;
+}
+
+.search-bar {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    box-sizing: border-box;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.search-bar label {
+    display: block;
+}
+
+.search-bar input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.search-bar span {
+    align-self: flex-start;
+}
+
+}
+
+@media (max-width: 1000px) {
+.club-box { 
+    display: block;
+}
+.club-box img {
+    max-width: 60%; float: left;
+}
+
+@media (max-width: 850px) {
+.club-box { 
+    display: block;
+    overflow-y: auto;
+}
+.club-box img {
+    max-width: 40%; float: left;
+}
+}
+
+}
+
+</style>
+
+
+<body>
+    <header>
+        <h2>Map</h2>
+        <nav>
+            <ul>
+                <li>Search for Clubs</li>
+                <li>Agents & Offices</li>
+                <li>Local Information</li>
+            </ul>
+        </nav>
+        <section class="lang">
+        <h3>Language: English</h3>
+
+    </section>
+    </header>
+    
+    <!--Search bar-->
+    <form class="search-bar">
+        <div class="locationBox">
+            <label for="location">Search</label>
+            <input type="text" id="location" name="location" placeholder="Location">
+        </div>
+        
+        <div class="middle-child">
+                <label for="music">Genre</label>
+            <select id="music" name="music">
+                <option value="">Any</option>
+                <option value="pop">Pop</option>
+                <option value="rock">Rock</option>
+            </select>
+                  
+            <label for="smoke">Smoking?</label>
+            <select id="smoke" name="smoke">
+                <option value="">Any</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+            
+            <label for="price">Price</label>
+            <input type="number" id="price1" name="price1" placeholder="Min">
+        <span>to</span>
+            <label for="price2">Price</label>
+            <input type="number" id="price2" name="price2" placeholder="Max">
+        </div>
+
+
+
+
+        <div class="update-button">
+            <button>UPDATE</button>
+            <a href="127.0.0.1">Advanced Search</a>
+        </div>
+    </form>
+
+
+   <section class="side">
+    <div style="width: 100%">
+        <iframe id="map-frame" width="100%" height="600" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" style="border:0" allowfullscreen src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBVizdQeh3udy11xDc5Ao2YStR2gLc-rfc&amp;q=london&amp;maptype=roadmap&amp;zoom=13"><a href="https://www.gps.ie/" rel="nofollow">gps trackers</a></iframe>
+    </div>
+
+    <div class="clubs-column">
+    <div class="club-box">
+        <img src="https://electricballroom.co.uk/wp-content/uploads/2014/04/Electric_Ballroom_160214_057_Low_Res.jpg" width="400">
+        <section class="club-info">
+            <h3>
+                <span>
+                    <!-- Buttons styling - move entire styling into button tag instead of span tag -->
+                    <button type="button" id="electric-btn" style="background: transparent; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-shadow: 0 0 5px #fff, 0 0 15px #00e5ff, 0 0 30px #0088ff; color: white;">Electric</button>
+                </span> Ballroom: Camden’s Iconic Live Music Venue
+            </h3>
+
+        <p>Located in the heart of Camden High Street since the 1930s, the Electric Ballroom is one of London’s most legendary independent music venues and nightclubs. Known for its high-energy atmosphere and gritty, historic charm, it has hosted everyone from Sid Vicious and U2 to Prince and Kendrick Lamar. Whether you're catching an underground gig or dancing at a packed weekend club night, it remains a cornerstone of Camden's vibrant nightlife.</p>  
+        </section>
+    </div>
+    <div class="club-box">
+        <img src="https://electricballroom.co.uk/wp-content/uploads/2014/04/Electric_Ballroom_160214_057_Low_Res.jpg" width="400">
+        <section class="club-info">
+            <h3>
+                <span>
+                    <!-- Buttons styling - move entire styling into button tag instead of span tag -->
+                    <button type="button" id="electric-btn" style="background: transparent; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-shadow: 0 0 5px #fff, 0 0 15px #00e5ff, 0 0 30px #0088ff; color: white;">Electric</button>
+                </span> Ballroom: Camden’s Iconic Live Music Venue
+            </h3>
+
+        <p>Located in the heart of Camden High Street since the 1930s, the Electric Ballroom is one of London’s most legendary independent music venues and nightclubs. Known for its high-energy atmosphere and gritty, historic charm, it has hosted everyone from Sid Vicious and U2 to Prince and Kendrick Lamar. Whether you're catching an underground gig or dancing at a packed weekend club night, it remains a cornerstone of Camden's vibrant nightlife.</p>  
+        </section>
+    </div>
+
+    <div class="club-box">
+        <img src="https://cdn.thespaces.com/wp-content/uploads/2022/05/2E8BE335-0B4D-4837-A053-4DB8422EE093.jpeg" width="400">
+        <section class="club-info">
+            <h3>KOKO: Camden’s Historic Theatre & Clubbing Landmark</h3>
+        <p>Originally opened in 1900 as the Camden Theatre, KOKO is a restored Victorian theatre turned world-famous live music venue and nightclub on Camden High Street. Famous for its ornate red-and-gold balconies, giant mirror ball, and state-of-the-art sound system, it has welcomed everyone from Charlie Chaplin and The Rolling Stones to Madonna, Coldplay, and Dua Lipa. Whether you're catching a late-night electronic DJ set or a live show under its iconic dome, KOKO is a centerpiece of North London nightlife.</p>  
+        </section>
+    </div>
+
+        <div class="club-box">
+        <img src="https://cdn.thespaces.com/wp-content/uploads/2022/05/2E8BE335-0B4D-4837-A053-4DB8422EE093.jpeg" width="400">
+        <section class="club-info">
+            <h3>KOKO: Camden’s Historic Theatre & Clubbing Landmark</h3>
+        <p>Originally opened in 1900 as the Camden Theatre, KOKO is a restored Victorian theatre turned world-famous live music venue and nightclub on Camden High Street. Famous for its ornate red-and-gold balconies, giant mirror ball, and state-of-the-art sound system, it has welcomed everyone from Charlie Chaplin and The Rolling Stones to Madonna, Coldplay, and Dua Lipa. Whether you're catching a late-night electronic DJ set or a live show under its iconic dome, KOKO is a centerpiece of North London nightlife.</p>  
+        </section>
+    </div>
+
+
+    </div>
+    </section>
+
+<script>
+  // SET electricBtn TO element with id "electric-btn"
+  const electricBtn = document.getElementById("electric-btn");
+
+  // SET mapFrame TO element with id "map-frame"
+  const mapFrame = document.getElementById("map-frame");
+
+  // WHEN electricBtn IS CLICKED DO:
+  electricBtn.addEventListener("click", () => {
+    // SET mapFrame source URL TO Electric Ballroom Camden map (zoom 16)
+    mapFrame.src = "https://www.google.com/maps/embed/v1/place?key=AIzaSyBVizdQeh3udy11xDc5Ao2YStR2gLc-rfc&q=Electric+Ballroom+Camden&maptype=roadmap&zoom=16";
+  }); // END WHEN
+</script>
+
+
+</body>
+</html>

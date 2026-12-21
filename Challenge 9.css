@@ -1,0 +1,175 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: lightgray;
+}
+
+/* Header */
+
+header {
+    position: relative;
+    display: flex; flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3b0764;
+    color: antiquewhite;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+header > h2 {
+margin-left: 15px;
+}
+
+li {
+    list-style-type: none;
+}
+ul {
+    display: flex;
+    gap: 15px;
+}
+.lang {
+    display: flex; flex-direction: column;  /* This pushes it to the right */
+    margin-right: 15px;
+    align-items: flex-end;
+}
+nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.search-bar {
+    position: relative;
+    display: flex; flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: purple;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: antiquewhite;
+}
+
+/* Style the text and number inputs */
+.search-bar input[type="text"],
+.search-bar input[type="number"],
+select {
+    padding: 8px 12px;
+    border: 1px solid #dadce0;
+    background-color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Highlight input on click/focus */
+.search-bar input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+/* Make the price boxes slightly narrower than the location search */
+.search-bar input[placeholder="Min"],
+.search-bar input[placeholder="Max"] {
+    width: 80px;
+}
+
+/* Style the UPDATE button to match Google's blue */
+.search-bar button,
+.search-bar input[type="submit"],
+.search-bar input[type="button"],
+.middle-child {
+    padding: 8px 18px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-bar button:hover,
+.search-bar input[type="submit"]:hover,
+.search-bar input[type="button"]:hover,
+.middle-child {
+    background-color: #1557b0;
+}
+
+/* Style the Advanced Search link */
+.search-bar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.search-bar a:hover {
+    color: antiquewhite;
+    text-decoration: underline;
+}
+
+
+.locationBox, .price1, .price2, .music-genre, .smoking-area {
+    display: flex; flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.search-bar span {
+    align-items: flex-end;
+    padding-bottom: 5px;
+}
+
+.side {
+    gap: 10px;
+}
+.update-button {
+    align-self: center; /* aligns the update button in the sort of middle area */
+}
+.middle-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.middle-child > * {
+    padding: 10px;
+}
+
+.clubs-column {
+    order: -1; /* Use Grid order to swap columns without touching HTML: Since the map comes first in your HTML and .club-box comes second, grid items default to order: 0. Giving .club-box order: -1; (or giving the map order: 1;) moves .club-box into the first (left) column and pushes the map into the second (right) column. */
+    height: 600px; /* using percentages or ratios better */
+    background-color: darkgray;
+    display: flex; flex-direction: column;
+    gap: 15px;
+
+    overflow-y: scroll;
+
+    box-sizing: border-box;
+    align-self: flex-start; /* Stop row-stretching in .side: Add align-items: start; (or align-self: start; on .club-box) so .club-box doesn't stretch to match the 600px map height. */
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.club-box {
+    height: 300px;
+    display: flex; align-items: flex-start;
+    gap: 10px;
+    border: #3b0764 3px solid;
+}
+.club-box img {
+    max-width: 100%; /* Make the image scale down: Fixed widths (width="400") don't shrink on narrow screens. Use max-width: 100%; and height: auto; on .club-box img so it never exceeds its container's width. */
+    height: 100%; width: 400px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    object-fit: cover; /* No matter size it won't distort */
+}
+.club-info {
+    font-weight: bold;
+    line-height: 1.2;
+    font-style: italic;
+    height: 100%; /* if you don't have height of the parent which is .club-box, percentage won't work */
+    overflow-y: scroll;
+}
